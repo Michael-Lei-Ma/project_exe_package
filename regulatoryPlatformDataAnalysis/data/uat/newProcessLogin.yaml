@@ -1,0 +1,12 @@
+- address: !!str /login
+  method: post
+  headers:
+#    Accept: !!str application/json, text/plain, */*
+    Content-type: !!str application/json
+- datas:
+    - testCase1:
+        loginName: !!str ${account}
+        password: !!str ZjE2YWNkZjc1Y2NhNGFiNzQxNjRiZmM3OGI5MmIwOGU=
+        loginDevice: !!int 1
+        captchaUuid: !!str
+

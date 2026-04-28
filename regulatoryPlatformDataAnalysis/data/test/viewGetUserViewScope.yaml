@@ -1,0 +1,37 @@
+- address: !!str /view/getUserViewScope
+  # 脚本给test环境用的
+  # 接口文档: 文档中心-knife4j文档-通用-用户可查看范围;
+  # 使用方法：先 '文档管理'-'全局参数设置'-'+添加参数'-'添加请求头: Authorization -- Bearer ...'
+  headers:
+#    Accept: !!str application/json, text/plain, */*
+    Content-type: !!str application/json
+    Authorization: !!str ${recycleSupervisionLogin_token}
+- datas:
+#   用户数据权限查看 case ;
+    - testCase1-集团账号:
+        userId: !!int 47362
+        regionIdList: !!seq []
+        unitIdList: !!seq []
+        deptIdList: !!seq []
+        groupIdList: !!seq []
+        userIdList: !!seq []
+        internalAssessTypeList: !!seq []
+        customerIdList: !!seq []
+    - testCase2-板块账号:
+        userId: !!int 193
+        regionIdList: !!seq []
+        unitIdList: !!seq []
+        deptIdList: !!seq []
+        groupIdList: !!seq []
+        userIdList: !!seq []
+        internalAssessTypeList: !!seq []
+        customerIdList: !!seq []
+    - testCase3-区域账号:
+        userId: !!int 1138
+        regionIdList: !!seq [1298]
+        unitIdList: !!seq [614, 3658, 512, 3667]
+        deptIdList: !!seq [3086, 3659, 2050, 762, 2051, 4538, 3895, 5177, 3672, 2816, 4990, 510, 761, 2545, 2052, 3671, 3668, 3670, 5235, 5234, 2979, 2982, 5181, 5110]
+        groupIdList: !!seq [ ]
+        userIdList: !!seq [ ]
+        internalAssessTypeList: !!seq [ ]
+        customerIdList: !!seq [ ]

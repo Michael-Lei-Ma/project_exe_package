@@ -1,0 +1,45 @@
+- address: !!str /view/getUserViewScope
+  # 接口文档: 文档中心-knife4j文档-通用-用户可查看范围;
+  # 使用方法：先 '文档管理'-'全局参数设置'-'+添加参数'-'添加请求头: Authorization -- Bearer ...'
+  headers:
+#    Accept: !!str application/json, text/plain, */*
+    Content-type: !!str application/json
+    Authorization: !!str ${recycleSupervisionLogin_token}
+- datas:
+#   用户数据权限查看 case ;
+    - testCase1-集团账号:
+        userId: !!int 25892
+        regionIdList: !!seq []
+        unitIdList: !!seq []
+        deptIdList: !!seq []
+        groupIdList: !!seq []
+        userIdList: !!seq []
+        internalAssessTypeList: !!seq []
+        customerIdList: !!seq []
+    - testCase2-板块账号:
+        userId: !!int 70850
+        regionIdList: !!seq [ ]
+        unitIdList: !!seq [ ]
+        deptIdList: !!seq [ ]
+        groupIdList: !!seq [ ]
+        userIdList: !!seq [ ]
+        internalAssessTypeList: !!seq [ ]
+        customerIdList: !!seq [ ]
+    - testCase3-区域账号:
+        userId: !!int 30419
+        regionIdList: !!seq []
+        unitIdList: !!seq []
+        deptIdList: !!seq []
+        groupIdList: !!seq [ ]
+        userIdList: !!seq [ ]
+        internalAssessTypeList: !!seq [ ]
+        customerIdList: !!seq [ ]
+    - testCase4-区域账号-精确到部门:
+        userId: !!int 30419
+        regionIdList: !!seq [1298]
+        unitIdList: !!seq [512]
+        deptIdList: !!seq [5177]
+        groupIdList: !!seq [ ]
+        userIdList: !!seq [ ]
+        internalAssessTypeList: !!seq [ ]
+        customerIdList: !!seq [ ]

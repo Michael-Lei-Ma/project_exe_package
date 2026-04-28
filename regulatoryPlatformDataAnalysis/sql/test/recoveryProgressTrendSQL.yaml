@@ -1,0 +1,67 @@
+sql_collection: !!seq
+  - testCase1: !!seq
+      # 注意: sql 中 % 要写成 %% , 不然会报错 TypeError: not enough arguments for format string ;
+      # 原因: SQL 中的 % 被误认为是占位符,在 Python 字符串格式化时，%% 会被转义为一个 %，最终传给数据库的 SQL 中就保留了正确的 % 。
+      - >-
+        select
+        b.entrust_batch,
+        b.create_day,
+        a.repay_month,
+        a.repay_amount,
+        b.in_ask_amount_month,
+        b.entrust_amount,
+        case
+                when a.repay_month = DATE_FORMAT(CURDATE(),'%%Y-%%m') then 
+                        round(((a.repay_amount + b.in_ask_amount_month) / b.entrust_amount) * 100,2)
+                else round((a.repay_amount / b.entrust_amount) * 100,2)
+        end 'recycle_rate_incloud_review',
+        round((a.repay_amount / b.entrust_amount) * 100,2) as 'recycle_rate_not_incloud_review'
+        from (
+        SELECT 
+        entrust_batch,
+        repay_month,
+        SUM(repay_amount) as repay_amount
+        from regulatory_platform.ads_ioscar_regulatory_platform_repay_1h airprh 
+        where unit_id = 512
+        and unit_name = 'CBC(四川二部)'
+        and entrust_batch in (
+        DATE_FORMAT(CURDATE(),'%%Y-%%m'),
+        DATE_FORMAT(DATE_SUB(CURDATE(),  INTERVAL 1 MONTH),'%%Y-%%m'),
+        DATE_FORMAT(DATE_SUB(CURDATE(),  INTERVAL 2 MONTH),'%%Y-%%m')
+        )
+        and repay_month in (
+        DATE_FORMAT(CURDATE(),'%%Y-%%m'),
+        DATE_FORMAT(DATE_SUB(CURDATE(),  INTERVAL 1 MONTH),'%%Y-%%m'),
+        DATE_FORMAT(DATE_SUB(CURDATE(),  INTERVAL 2 MONTH),'%%Y-%%m')
+        )
+        group by entrust_batch,repay_month
+        order by entrust_batch,repay_month asc
+        )a
+        right join (
+        select
+        entrust_batch,
+        DATE_FORMAT(create_day,'%%Y-%%m') as create_day,
+        sum(entrust_amount) as entrust_amount,
+        sum(in_ask_amount_month) as in_ask_amount_month
+        from regulatory_platform.ads_ioscar_regulatory_platform_case_1h
+        where
+        unit_id = 512
+        and unit_name = 'CBC(四川二部)'
+        and entrust_batch in (
+        DATE_FORMAT(CURDATE(),'%%Y-%%m'),
+        DATE_FORMAT(DATE_SUB(DATE_FORMAT(CURDATE(), '%%Y-%%m-01'), INTERVAL 1 DAY),'%%Y-%%m'),
+        DATE_FORMAT(DATE_SUB(DATE_FORMAT(CURDATE() - INTERVAL 1 MONTH, '%%Y-%%m-01'), INTERVAL 1 DAY),'%%Y-%%m')
+        )
+        and (
+                create_day =DATE_FORMAT(CURDATE(),'%%Y-%%m-%%d')
+                or create_day =  DATE_FORMAT(DATE_FORMAT(CURDATE(), '%%Y-%%m-01') - INTERVAL 1 DAY, '%%Y-%%m-%%d')
+                or create_day =  DATE_FORMAT(DATE_FORMAT(CURDATE(), '%%Y-%%m-01') - INTERVAL 1 MONTH - INTERVAL 1 DAY, '%%Y-%%m-%%d') 
+                )
+        group by entrust_batch,create_day
+        order by entrust_batch,create_day asc
+        )b on a.entrust_batch = b.entrust_batch and a.repay_month = b.create_day
+        order by b.entrust_batch,b.create_day asc;
+  - testCase2: !!seq
+      -
+
+

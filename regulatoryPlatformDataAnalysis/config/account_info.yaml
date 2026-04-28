@@ -1,0 +1,82 @@
+- test:
+  - NewProcessRegulation:
+      DorisDatabase:
+        host: !!str doris.icbf.group
+        port: !!int 9030
+        database: !!str regulatory_platform
+        user: !!str regucore
+        password: !!str UHfGfC7e
+      regulationLoginInfo:
+        host: !!str http://10.255.101.139:11024
+        account: !!str cbcbj.quhui
+        password: !!str cbf123456.
+        token: !!str
+        token_data: !!str
+  - RecycleSupervision:
+      DorisDatabase:
+        host: !!str test-mysql.icbf.plus
+        port: !!int 3306
+        database: !!str cbf_supervision
+        user: !!str root
+        password: !!str cbf123456.
+      regulationLoginInfo:
+        host: !!str http://10.255.101.162:11024
+        account: !!str cbcsc.tangld
+        password: !!str cbf123456.
+        token: !!str
+        token_data: !!str
+
+- prod:
+  - NewProcessRegulation:
+      DorisDatabase:
+        host: !!str doris.icbf.group
+        port: !!int 9030
+        database: !!str regulatory_platform
+        user: !!str regucore
+        password: !!str UHfGfC7e
+      regulationLoginInfo:
+        host: !!str http://10.255.101.139:11024
+        account: !!str cbcbj.quhui
+        password: !!str cbf123456.
+        token: !!str
+        token_data: !!str
+  - RecycleSupervision:
+        DorisDatabase:
+          host: !!str test-mysql.icbf.plus
+          port: !!int 3306
+          database: !!str cbf_supervision
+          user: !!str root
+          password: !!str cbf123456.
+        regulationLoginInfo:
+          host: !!str https://xin-api.cbcgroup.net
+          account: !!str cbcbj.chengzq
+          password: !!str cbf123456.
+          token: !!str
+          token_data: !!str
+- uat:
+  - NewProcessRegulation:
+      DorisDatabase:
+        host: !!str doris.icbf.group
+        port: !!int 9030
+        database: !!str regulatory_platform
+        user: !!str regucore
+        password: !!str UHfGfC7e
+      regulationLoginInfo:
+        host: !!str http://10.255.101.139:11024
+        account: !!str cbcbj.quhui
+        password: !!str cbf123456.
+        token: !!str
+        token_data: !!str
+  - RecycleSupervision:
+      DorisDatabase:
+        host: !!str test-mysql.icbf.plus
+        port: !!int 3306
+        database: !!str cbf_supervision
+        user: !!str root
+        password: !!str cbf123456.
+      regulationLoginInfo:
+        host: !!str http://10.255.101.35:8089
+        account: !!str cbcbj.liyn
+        password: !!str cbf123456.
+        token: !!str
+        token_data: !!str

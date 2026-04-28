@@ -1,0 +1,18 @@
+- address: !!str /month/target/overview
+  headers:
+#    Accept: !!str application/json, text/plain, */*
+    Content-type: !!str application/json
+    Authorization: !!str ${newProcessLogin_token}
+- datas:
+#   监管分析-案件监管-月批回收进度对比场景 case ;
+    - testCase1:
+        regionIdList: !!seq []
+        unitIdList: !!seq []
+        deptIdList: !!seq []
+        groupIdList: !!seq []
+        userIdList: !!seq []
+        internalAssessTypeList: !!seq []
+        customerIdList: !!seq []
+        customerHandList: !!seq []
+        containAsk: !!bool false
+        queryDate: !!str 2026-02-26

@@ -1,0 +1,21 @@
+- address: !!str /account/overview/recoveryProgressTrend
+  headers:
+#    Accept: !!str application/json, text/plain, */*
+    Content-type: !!str application/json
+    Authorization: !!str ${newProcessLogin_token}
+- datas:
+#   监管分析-案件监管-月批回收进度对比场景 case ;
+    - testCase1:
+        regionIdList: !!seq
+          - !!int 1298
+        unitIdList: !!seq
+          - !!int 512
+        deptIdList: !!seq []
+        groupIdList: !!seq []
+        userIdList: !!seq []
+        internalAssessTypeList: !!seq []
+        customerIdList: !!seq []
+        customerHandList: !!seq []
+        containAsk: !!bool false
+        dataDimension: !!int 5
+        timeDimension: !!int 2

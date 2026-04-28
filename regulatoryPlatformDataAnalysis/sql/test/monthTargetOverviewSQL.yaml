@@ -1,0 +1,52 @@
+sql_collection: !!seq
+  - testCase1-目标分值: !!seq
+      # 注意: sql 中 % 要写成 %% , 不然会报错 TypeError: not enough arguments for format string ;
+      # 原因: SQL 中的 % 被误认为是占位符,在 Python 字符串格式化时，%% 会被转义为一个 %，最终传给数据库的 SQL 中就保留了正确的 % 。
+      - >- # 月度目标集团，目标分值
+        select 
+        sum(target_score) as monthTargetScoreToCorporate
+        from cbf_supervision.recovery_unit_month_target r
+        where assess_year ='2026' and assess_month =2
+        and internal_assess_type in ( "兴业", "招行", "平安", "光大", "建行", 
+        "其他银行", "交行", "中信", "浦发", "银行零售", "中行", "工行", "农行")
+        and target_type =1;
+  - testCase2-完成分值-本月: !!seq
+      - >-  # 月度目标集团，完成分值-本月
+        SELECT
+        ROUND((SUM(convert_score_month + adjust_total_score_month 
+        + cross_area_visit_score_month + customer_reward_score_month 
+        + seat_score_month + ask_score_month)),2) AS "annualCumulativeAchievedScore",
+        ROUND((SUM(convert_score_month + adjust_total_score_month 
+        + cross_area_visit_score_month + customer_reward_score_month 
+        + seat_score_month)),2) AS "annualCumulativeAchievedScore_no"
+        FROM cbf_supervision.recovery_unit_data r
+        WHERE 
+        create_day = '2026-02-26'
+        and internal_assess_type in ( "兴业", "招行", "平安", "光大", "建行", 
+        "其他银行", "交行", "中信", "浦发", "银行零售", "中行", "工行", "农行");
+  - testCase3-目标分值-上月 :
+      - >- # 月度目标集团，目标分值-上月
+        select 
+        sum(target_score) as monthTargetScoreToCorporate_lm
+        from cbf_supervision.recovery_unit_month_target r
+        where assess_year ='2026' and assess_month =1
+        and internal_assess_type in ( "兴业", "招行", "平安", "光大", "建行", 
+        "其他银行", "交行", "中信", "浦发", "银行零售", "中行", "工行", "农行")
+        and target_type =1;
+  - testCase4-完成分值-上月: !!seq
+      - >- # 月度目标集团，完成分值-上月
+        SELECT
+        ROUND((SUM(convert_score_month + adjust_total_score_month 
+        + cross_area_visit_score_month + customer_reward_score_month 
+        + seat_score_month + ask_score_month)),2) AS "annualCumulativeAchievedScore_lm",
+        ROUND((SUM(convert_score_month + adjust_total_score_month 
+        + cross_area_visit_score_month + customer_reward_score_month 
+        + seat_score_month)),2) AS "annualCumulativeAchievedScore_no_lm"
+        FROM cbf_supervision.recovery_unit_data r
+        WHERE 
+        create_day = '2026-01-21'
+        and internal_assess_type in ( "兴业", "招行", "平安", "光大", "建行", 
+        "其他银行", "交行", "中信", "浦发", "银行零售", "中行", "工行", "农行");
+
+
+
